@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Հակոբ և Աննա - Հրավիրատոմս</title>
+    
+    <!-- Շքեղ տառատեսակներ Google Fonts-ից -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Noto+Sans+Armenian:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { 
+            height: 100%; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+            background-color: #0a0a0a; 
+            color: #fff; 
+            scroll-snap-type: y mandatory; 
+            font-family: 'Noto Sans Armenian', 'Playfair Display', serif;
+        }
+        
+        .slide { 
+            position: relative; 
+            width: 100%; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            padding: 20px; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            scroll-snap-align: start; 
+        }
+        
+        /* ԱՌԱՋԻՆ ՆԿԱՐ - Ամբողջական, առանց կտրվելու */
+        .slide-welcome { 
+            background-image: url('4016.jpg'); 
+            background-size: contain; 
+            background-color: #000000;
+        }
+        
+        /* ԵՐԿՐՈՐԴ ՆԿԱՐ - Լրացնում է էկրանը */
+        .slide-church { 
+            background-image: url('63955.jpg'); 
+            background-size: cover; 
+        }
+        
+        .slide-calendar { background: #0a0a0a; border-top: 1px solid rgba(244, 227, 177, 0.2); border-bottom: 1px solid rgba(244, 227, 177, 0.2); }
+        .slide-restaurant { background: #111111; }
+        
+        .slide::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.55); z-index: 1; }
+        .slide-calendar::before, .slide-restaurant::before { display: none; } 
+        
+        .content { position: relative; z-index: 2; max-width: 600px; width: 100%; animation: fadeIn 1.5s ease-in-out; display: flex; flex-direction: column; align-items: center; }
+        
+        .couple-names { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 300; font-style: italic; color: #f4e3b1; margin: 15px 0; text-shadow: 2px 2px 4px #000; letter-spacing: 2px; }
+        
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 15px; color: #f4e3b1; letter-spacing: 3px; }
+        p { font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px; color: #e0e0e0; font-weight: 300; }
+        
+        .address-box { font-family: 'Noto Sans Armenian', sans-serif; background: rgba(254, 244, 217, 0.05); padding: 18px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(244, 227, 177, 0.3); width: 100%; letter-spacing: 0.5px; }
+        
+        .btn { font-family: 'Noto Sans Armenian', sans-serif; display: inline-block; padding: 12px 32px; background-color: #f4e3b1; color: #000; text-decoration: none; font-weight: 600; border-radius: 25px; transition: all 0.3s ease; text-transform: uppercase; font-size: 0.85rem; cursor: pointer; border: none; letter-spacing: 1px; }
+        .btn:hover { background-color: #fff; transform: translateY(-2px); }
+        .scroll-down { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2; color: #f4e3b1; font-size: 2rem; animation: bounce 2s infinite; text-decoration: none; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-10px); } }
+        
+        /* Ֆիքսված կոճակներ */
+        .top-controls { position: fixed; top: 20px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px; z-index: 100; }
+        .music-control, .lang-control { font-family: 'Playfair Display', serif; background: rgba(0, 0, 0, 0.8); border: 1px solid #f4e3b1; border-radius: 25px; padding: 8px 16px; cursor: pointer; color: #f4e3b1; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(244, 227, 177, 0.3); -webkit-tap-highlight-color: transparent; }
+        .music-control { border-radius: 50%; width: 42px; height: 42px; padding: 0; }
+
+        /* ՕՐԱՑՈՒՅՑ */
+        .calendar-container { background: rgba(244, 227, 177, 0.02); border: 1px solid rgba(244, 227, 177, 0.3); border-radius: 16px; padding: 25px 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 30px; }
+        .calendar-month { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #f4e3b1; margin-bottom: 18px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        .calendar-table { width: 100%; border-collapse: collapse; font-family: 'Noto Sans Armenian', sans-serif; }
+        .calendar-table th { color: #f4e3b1; font-weight: 600; font-size: 0.85rem; padding-bottom: 12px; text-align: center; width: 14.28%; }
+        .calendar-table td { padding: 12px 0; color: #cccccc; font-size: 1.05rem; text-align: center; width: 14.28%; }
+        
+        /* ՄԵԾԱՑՎԱԾ ՈՍԿԵԳՈՒՅՆ ՍՐՏԻԿ */
+        .wedding-day { position: relative; color: #f4e3b1 !important; font-weight: 700; }
+        .wedding-day::before { 
+            content: '♡'; 
+            position: absolute; 
+            top: 46%; left: 50%; 
+            transform: translate(-50%, -50%); 
+            font-size: 3.8rem; 
+            color: #f4e3b1; 
+            z-index: 1;
+            font-weight: 300;
+        }
+        .wedding-day span { position: relative; z-index: 2; }
+
+        /* Հետհաշվարկ */
+        .countdown-container { display: flex; justify-content: center; gap: 14px; margin-top: 10px; width: 100%; font-family: 'Playfair Display', serif; }
+        .countdown-item { background: rgba(244, 227, 177, 0.05); border: 1px solid rgba(244, 227, 177, 0.25); border-radius: 10px; padding: 12px 8px; min-width: 73px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .countdown-number { font-size: 1.6rem; font-weight: 600; color: #f4e3b1; display: block; margin-bottom: 2px; }
+        .countdown-label { font-family: 'Noto Sans Armenian', sans-serif; font-size: 0.7rem; text-transform: uppercase; color: #aaaaaa; letter-spacing: 1px; }
+
+        /* RSVP */
+        .rsvp-section { margin-top: 25px; border-top: 1px solid rgba(244,227,177,0.2); padding-top: 20px; width: 100%; }
+        .name-input { font-family: 'Noto Sans Armenian', sans-serif; width: 85%; padding: 12px; border-radius: 25px; border: 1px solid rgba(244, 227, 177, 0.4); background: rgba(0,0,0,0.6); color: #fff; text-align: center; font-size: 1rem; margin-bottom: 20px; outline: none; }
+        .rsvp-options { display: flex; justify-content: center; gap: 15px; }
+        .btn-send { font-family: 'Noto Sans Armenian', sans-serif; padding: 12px 28px; border-radius: 25px; border: 1px solid #f4e3b1; background: transparent; color: #f4e3b1; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-send:hover { background: #f4e3b1; color: #000; }
+    </style>
+</head>
+<body>
+
+    <!-- Լեզվի և Երաժշտության կառավարում -->
+    <div class="top-controls">
+        <div class="lang-control" onclick="toggleLanguage()" id="langBtn">DE</div>
+        <div class="music-control" onclick="toggleMusic()" id="musicBtn">🎵</div>
+    </div>
+
+    <!-- Ֆոնային երաժշտություն -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="your-music-file.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ՍԼԱՅԴ 1. Գլխավոր Ողջույն -->
+    <section id="welcome" class="slide slide-welcome">
+        <div class="content">
+            <div class="couple-names">Hakob & Anna</div>
+            <p id="txt-dear-guests" style="text-transform: uppercase; letter-spacing: 2px; color: #f4e3b1; font-weight: 600; margin-top: 15px;">Սիրելի Հյուրեր</p>
+            <p id="txt-welcome-p" style="max-width: 85%;">Մենք ցանկանում ենք Ձեզ հետ կիսել մեր կյանքի ամենակարևոր օրերից մեկն ու մեծ սիրով հրավիրում ենք Ձեզ մեր հարսանիքին:</p>
+        </div>
+        <a href="#date-slide" class="scroll-down">↓</a>
+    </section>
+
+    <!-- ՍԼԱՅԴ 2. ՕՐԱՑՈՒՅՑ ԵՎ ՀԵՏՀԱՇՎԱՐԿ -->
+    <section id="date-slide" class="slide slide-calendar">
+        <div class="content">
+            <h2 id="txt-cal-title">ՀԱՐՍԱՆԵԿԱՆ ՕՐԱՑՈՒՅՑ</h2>
+            
+            <div class="calendar-container">
+                <div class="calendar-month" id="txt-month">Հուլիս 2026</div>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th id="day-0">Երկ</th>
+                            <th id="day-1">Երք</th>
+                            <th id="day-2">Չոր</th>
+                            <th id="day-3">Հնգ</th>
+                            <th id="day-4">Ուրբ</th>
+                            <th id="day-5">Շաբ</th>
+                            <th id="day-6">Կիր</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+                        </tr>
+                        <tr>
+                            <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td>
+                        </tr>
+                        <tr>
+                            <td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td>
+                        </tr>
+                        <tr>
+                            <td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td>
+                        </tr>
+                        <tr>
+                            <td>27</td><td class="wedding-day"><span>28</span></td><td>29</td><td>30</td><td>31</td><td></td><td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Հետհաշվարկ -->
+            <div class="countdown-container">
+                <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label" id="lbl-days">Օր</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label" id="lbl-hours">Ժամ</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label" id="lbl-minutes">Րոպե</span></div>
+                <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label" id="lbl-seconds">Վրկ</span></div>
+            </div>
+        </div>
+        <a href="#church" class="scroll-down">↓</a>
+    </section>
+
+    <!-- ՍԼԱՅԴ 3. Եկեղեցի -->
+    <section id="church" class="slide slide-church">
+        <div class="content">
+            <h2 id="txt-church-title">ՊՍԱԿԱԴՐՈՒԹՅՈՒՆ</h2>
+            <p id="txt-church-p">Մեր միությունը կօրհնվի <strong>Pfarre Sonntagberg</strong> եկեղեցում:</p>
+            <p id="txt-church-time">🕒 Ժամը՝ 15:00-ին</p>
+            <a href="https://maps.google.com/?q=Pfarre+Sonntagberg" target="_blank" class="btn" id="btn-map1">Բացել քարտեզը</a>
+        </div>
+        <a href="#restaurant" class="scroll-down">↓</a>
+    </section>
+
+    <!-- ՍԼԱՅԴ 4. Ռեստորան և RSVP -->
+    <section id="restaurant" class="slide slide-restaurant">
+        <div class="content">
+            <h2 id="txt-rest-title">ՀԱՐՍԱՆԵԿԱՆ ՏՈՆԱԽՄԲՈՒԹՅՈՒՆ</h2>
+            <p id="txt-rest-p">Արարողությունից հետո սիրով սպասում ենք բոլորիդ՝ միասին նշելու հետևյալ հասցեում՝</p>
+            <div class="address-box">
+                <strong>Arthur-Krupp-Straße 1, <br>AT- Gemeinde Amstetten (Greimpersdorf)</strong>
+            </div>
+            <p id="txt-rest-time">🕒 Ժամը՝ 17:00-ից</p>
+            <a href="https://maps.google.com/?q=Arthur-Krupp-Straße+1,+Amstetten" target="_blank" class="btn" id="btn-map2">Բացել քարտեզը</a>
+
+            <div class="rsvp-section">
+                <p id="txt-rsvp-deadline">Խնդրում ենք հաստատել Ձեր ներկայությունը մինչև 10.07.2026</p>
+                <input type="text" id="guestName" class="name-input" placeholder="Անուն Ազգանուն">
+                <div class="rsvp-options">
+                    <button class="btn-send" onclick="sendRSVP('yes')" id="btn-yes">✅ Կգամ</button>
+                    <button class="btn-send" onclick="sendRSVP('no')" id="btn-no">❌ Չեմ կարողանա</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentLang = 'hy';
+        const translations = {
+            hy: {
+                dearGuests: "Սիրելի Հյուրեր",
+                welcomeP: "Մենք ցանկանում ենք Ձեզ հետ կիսել մեր կյանքի ամենակարևոր օրերից մեկն ու մեծ սիրով հրավիրում ենք Ձեզ մեր հարսանիքին:",
+                calTitle: "ՀԱՐՍԱՆԵԿԱՆ ՕՐԱՑՈՒՅՑ",
+                month: "Հուլիս 2026",
+                days: "Օր", hours: "Ժամ", minutes: "Րոպե", seconds: "Վրկ",
+                churchTitle: "ՊՍԱԿԱԴՐՈՒԹՅՈՒՆ",
+                churchP: "Մեր միությունը կօրհնվի <strong>Pfarre Sonntagberg</strong> եկեղեցում:",
+                churchTime: "🕒 Ժամը՝ 15:00-ին",
+                restTitle: "ՀԱՐՍԱՆԵԿԱՆ ՏՈՆԱԽՄԲՈՒԹՅՈՒՆ",
+                restP: "Արարողությունից հետո սիրով սպասում ենք բոլորիդ՝ միասին նշելու հետևյալ հասցեում՝",
+                restTime: "🕒 Ժամը՝ 17:00-ից",
+                mapBtn: "Բացել քարտեզը",
+                rsvpDeadline: "Խնդրում ենք հաստատել Ձեր ներկայությունը մինչև 10.07.2026",
+                placeholder: "Անուն Ազգանուն",
+                yes: "✅ Կգամ", no: "❌ Չեմ կարողանա",
+                alertMsg: "Խնդրում ենք լրացնել Ձեր անունը:",
+                waYes: "Ողջո՛ւյն, ես ({name}) սիրով հաստատում եմ իմ ներկայությունը Հակոբի և Աննայի հարսանիքին: 🎉",
+                waNo: "Ողջո՛ւյն, ես ({name}) ցավոք չեմ կարողանա ներկա գտնվել հարսանիքին: 😔"
+            },
+            de: {
+                dearGuests: "Liebe Gäste",
+                welcomeP: "Wir möchten einen der wichtigsten Tage unseres Lebens mit Ihnen teilen und laden Sie herzlich zu unserer Hochzeit ein:",
+                calTitle: "HOCHZEITSKALENDER",
+                month: "Juli 2026",
+                days: "Tage", hours: "Std", minutes: "Min", seconds: "Sek",
+                churchTitle: "KIRCHLICHE TRAUUNG",
+                churchP: "Unsere Ehe wird in der Kirche <strong>Pfarre Sonntagberg</strong> gesegnet.",
+                churchTime: "🕒 Um 15:00 Uhr",
+                restTitle: "HOCHZEITSFEIER",
+                restP: "Nach der Zeremonie freuen wir uns darauf, Sie alle unter der folgenden Adresse begrüßen zu dürfen:",
+                restTime: "🕒 Ab 17:00 Uhr",
+                mapBtn: "Karte öffnen",
+                rsvpDeadline: "Bitte bestätigen Sie Ihre Zusage bis zum 10.07.2026",
+                placeholder: "Vorname Nachname",
+                yes: "✅ Ich komme", no: "❌ Ich kann nicht",
+                alertMsg: "Bitte tragen Sie Ihren Namen ein:",
+                waYes: "Hallo, ich ({name}) bestätige hiermit gerne meine Teilnahme an der Hochzeit von Hakob und Anna! 🎉",
+                waNo: "Hallo, ich ({name}) kann leider nicht an der Hochzeit teilnehmen. 😔"
+            }
+        };
+
+        const weekdaysHY = ["Երկ", "Երք", "Չոր", "Հնգ", "Ուրբ", "Շաբ", "Կիր"];
+        const weekdaysDE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'hy' ? 'de' : 'hy';
+            document.getElementById('langBtn').innerText = currentLang === 'hy' ? 'DE' : 'AM';
+            
+            const t = translations[currentLang];
+            
+            document.getElementById('txt-dear-guests').innerText = t.dearGuests;
+            document.getElementById('txt-welcome-p').innerText = t.welcomeP;
+            document.getElementById('txt-cal-title').innerText = t.calTitle;
+            document.getElementById('txt-month').innerText = t.month;
+            document.getElementById('lbl-days').innerText = t.days;
+            document.getElementById('lbl-hours').innerText = t.hours;
+            document.getElementById('lbl-minutes').innerText = t.minutes;
+            document.getElementById('lbl-seconds').innerText = t.seconds;
+            document.getElementById('txt-church-title').innerText = t.churchTitle;
+            document.getElementById('txt-church-p').innerHTML = t.churchP;
+            document.getElementById('txt-church-time').innerText = t.churchTime;
+            document.getElementById('txt-rest-title').innerText = t.restTitle;
+            document.getElementById('txt-rest-p').innerText = t.restP;
+            document.getElementById('txt-rest-time').innerText = t.restTime;
+            document.getElementById('btn-map1').innerText = t.mapBtn;
+            document.getElementById('btn-map2').innerText = t.mapBtn;
+            document.getElementById('txt-rsvp-deadline').innerText = t.rsvpDeadline;
+            document.getElementById('guestName').placeholder = t.placeholder;
+            document.getElementById('btn-yes').innerText = t.yes;
+            document.getElementById('btn-no').innerText = t.no;
+
+            const list = currentLang === 'hy' ? weekdaysHY : weekdaysDE;
+            document.getElementById('day-0').innerText = list[0];
+            document.getElementById('day-1').innerText = list[1];
+            document.getElementById('day-2').innerText = list[2];
+            document.getElementById('day-3').innerText = list[3];
+            document.getElementById('day-4').innerText = list[4];
+            document.getElementById('day-5').innerText = list[5];
+            document.getElementById('day-6').innerText = list[6];
+        }
+
+        function sendRSVP(status) {
+            const name = document.getElementById('guestName').value.trim();
+            const t = translations[currentLang];
+            if (name === "") { alert(t.alertMsg); return; }
+            let responseText = status === 'yes' ? t.waYes.replace('{name}', name) : t.waNo.replace('{name}', name);
+            window.open(`https://wa.me/37455151645?text=${encodeURIComponent(responseText)}`, '_blank');
+        }
+
+        // ՀԵՏՀԱՇՎԱՐԿ (2026 Հուլիս 28, 15:00:00)
+        const weddingTime = 1785236400000; 
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingTime - now;
+
+            if (distance <= 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const audio = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerText = "⏸️";
+            } else {
+                audio.pause();
+                musicBtn.innerText = "🎵";
+            }
+        }
+
+        document.addEventListener('click', function() {
+            if (audio.paused && musicBtn.innerText === "🎵") {
+                audio.play().then(() => {
+                    musicBtn.innerText = "⏸️";
+                }).catch(e => console.log("Autoplay blocked"));
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
